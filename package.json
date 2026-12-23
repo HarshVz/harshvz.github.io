@@ -1,0 +1,14 @@
+{
+  "name": "harshvz-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal typography-first personal site and Markdown blog.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
