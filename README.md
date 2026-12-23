@@ -7,4 +7,4 @@ Drop a `.md` file in `content/`, push to `main`, done. Preview with `npm run dev
 - Optional frontmatter: `date`, `description`, `link` (points elsewhere), `draft: true`.
 
 Images go in `content/assets/`. Name and intro live in `site.config.mjs`, looks in `src/assets/style.css`.
-In the repo's Settings → Pages, set Source to **GitHub Actions**.
+In the repo's Settings → Pages, set Source to **GitHub Actions**
