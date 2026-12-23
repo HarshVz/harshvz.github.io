@@ -10,6 +10,7 @@
 <style>
 input, textarea, button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 input, textarea { display: block; width: 100%; margin-bottom: 12px; }
+textarea[hidden] { display: none; }
 textarea { min-height: 50vh; resize: vertical; font-family: "Geist Mono", monospace; font-size: 14px; }
 button { cursor: pointer; }
 </style>
@@ -19,8 +20,12 @@ button { cursor: pointer; }
 <header><h1>Write</h1><p>Leave the title empty for a short note.</p></header>
 <input id="title" placeholder="Title (optional)" aria-label="Title">
 <textarea id="text" placeholder="Write in Markdown" aria-label="Text"></textarea>
+<button id="peek" type="button">Preview</button>
 <button id="go">Continue on GitHub ↗</button>
+<article id="preview" class="prose" style="margin-top:32px" hidden></article>
 <p id="msg" class="date" role="status"></p>
+<h2 style="font-size:1rem;font-weight:500;margin-top:40px">Your posts</h2>
+<ul id="files" class="list"><li class="date">Loading…</li></ul>
 </main>
 <script>
 const REPO = "https://github.com/HarshVz/harshvz.github.io";
@@ -29,6 +34,16 @@ for (const id of ["title", "text"]) {
   try { $(id).value = localStorage.getItem("draft-" + id) || ""; } catch {}
   $(id).oninput = () => { try { localStorage.setItem("draft-" + id, $(id).value); } catch {} };
 }
+$("peek").onclick = async () => {
+  const box = $("preview");
+  if (!box.hidden) { box.hidden = true; $("text").hidden = false; $("peek").textContent = "Preview"; return; }
+  try {
+    const { renderMarkdown, escapeHtml } = await import("../assets/markdown.js");
+    const title = $("title").value.trim();
+    box.innerHTML = (title ? "<h2>" + escapeHtml(title) + "</h2>" : "") + renderMarkdown($("text").value).html;
+    box.hidden = false; $("text").hidden = true; $("peek").textContent = "Back to editing";
+  } catch { $("msg").textContent = "Preview could not load."; }
+};
 $("go").onclick = async () => {
   const title = $("title").value.trim(), text = $("text").value.trim();
   if (!text) return ($("msg").textContent = "Write something first.");
@@ -44,6 +59,29 @@ $("go").onclick = async () => {
   }
   location.href = url;
 };
+
+fetch("https://api.github.com/repos/HarshVz/harshvz.github.io/contents/content?ref=main")
+  .then((r) => { if (!r.ok) throw 0; return r.json(); })
+  .then((files) => {
+    $("files").textContent = "";
+    for (const f of files.filter((f) => f.name.endsWith(".md")).reverse()) {
+      const li = document.createElement("li");
+      li.className = "row";
+      const name = document.createElement("span");
+      name.className = "t"; name.textContent = f.name.replace(/\.md$/, "");
+      const dots = document.createElement("span");
+      dots.className = "dots";
+      li.append(name, dots);
+      for (const [label, action] of [["Edit", "edit"], ["Delete", "delete"]]) {
+        const a = document.createElement("a");
+        a.className = "date"; a.textContent = label;
+        a.href = REPO + "/" + action + "/main/content/" + encodeURIComponent(f.name);
+        li.append(a);
+      }
+      $("files").append(li);
+    }
+  })
+  .catch(() => { $("files").innerHTML = '<li><a href="' + REPO + '/tree/main/content">Open the content folder on GitHub</a></li>'; });
 </script>
 </body>
 </html>

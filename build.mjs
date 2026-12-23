@@ -51,6 +51,7 @@ if (fs.existsSync("content/assets")) fs.cpSync("content/assets", "dist/content/a
 
 fs.mkdirSync("dist/write", { recursive: true });
 fs.copyFileSync("src/write.html", "dist/write/index.html");
+fs.copyFileSync("src/lib/markdown.mjs", "dist/assets/markdown.js");
 
 const posts = fs.readdirSync("content")
   .filter((f) => f.endsWith(".md") && f.toLowerCase() !== "readme.md")
