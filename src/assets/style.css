@@ -56,3 +56,14 @@ a.row:hover .t { color: var(--muted); }
 .tok-keyword { color: #c2255c; }
 .tok-string { color: #2b7a3e; }
 .tok-number, .tok-fn, .tok-attr { color: #1c64c4; }
+
+/* dark mode follows the system setting */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --text: #fafafa; --body: #d4d4d8; --muted: #a1a1aa; --line: #3f3f46; --soft: #1c1c1f; }
+  body { background: #0e0e10; }
+  a { text-decoration-color: #52525b; }
+  .tok-keyword { color: #f783ac; }
+  .tok-string { color: #8ce99a; }
+  .tok-number, .tok-fn, .tok-attr { color: #74c0fc; }
+}
