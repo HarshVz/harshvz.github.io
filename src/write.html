@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Write · HarshVz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+input, textarea, button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+input, textarea { display: block; width: 100%; margin-bottom: 12px; }
+textarea { min-height: 50vh; resize: vertical; font-family: "Geist Mono", monospace; font-size: 14px; }
+button { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<header><h1>Write</h1><p>Leave the title empty for a short note.</p></header>
+<input id="title" placeholder="Title (optional)" aria-label="Title">
+<textarea id="text" placeholder="Write in Markdown" aria-label="Text"></textarea>
+<button id="go">Continue on GitHub ↗</button>
+<p id="msg" class="date" role="status"></p>
+</main>
+<script>
+const REPO = "https://github.com/HarshVz/harshvz.github.io";
+const $ = (id) => document.getElementById(id);
+for (const id of ["title", "text"]) {
+  try { $(id).value = localStorage.getItem("draft-" + id) || ""; } catch {}
+  $(id).oninput = () => { try { localStorage.setItem("draft-" + id, $(id).value); } catch {} };
+}
+$("go").onclick = async () => {
+  const title = $("title").value.trim(), text = $("text").value.trim();
+  if (!text) return ($("msg").textContent = "Write something first.");
+  const now = new Date();
+  const date = now.toLocaleDateString("en-CA");
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "note-" + now.getTime().toString(36);
+  const body = (title ? "# " + title + "\n\n" : "") + text + "\n";
+  let url = REPO + "/new/main/content?filename=" + date + "-" + slug + ".md&value=" + encodeURIComponent(body);
+  if (url.length > 6000) {
+    try { await navigator.clipboard.writeText(body); } catch { return ($("msg").textContent = "Could not copy. Select your text and copy it yourself."); }
+    url = REPO + "/new/main/content?filename=" + date + "-" + slug + ".md";
+    $("msg").textContent = "Long post: your text is copied. Paste it into the GitHub editor.";
+  }
+  location.href = url;
+};
+</script>
+</body>
+</html>

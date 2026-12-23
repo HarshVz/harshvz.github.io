@@ -49,6 +49,9 @@ fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("src/assets", "dist/assets", { recursive: true });
 if (fs.existsSync("content/assets")) fs.cpSync("content/assets", "dist/content/assets", { recursive: true });
 
+fs.mkdirSync("dist/write", { recursive: true });
+fs.copyFileSync("src/write.html", "dist/write/index.html");
+
 const posts = fs.readdirSync("content")
   .filter((f) => f.endsWith(".md") && f.toLowerCase() !== "readme.md")
   .map(load)
