@@ -5,9 +5,7 @@ description: "from why PostgreSQL ILIKE breaks at O(N) to tokenization, inverted
 tags: [search, algorithms, indexing, bm25]
 ---
 
-![cover image](https://github.com/user-attachments/assets/440b9c3a-bde1-4c88-b361-5be80a435838)
-
-# how does search work?
+![cover image](https://github.com/user-attachments/assets/e50349de-b134-49dd-acc3-01f58ef23ad2)
 
 normally when we think, we have a bunch of documents and we have a query, and we want to know which document that query is part of.
 
