@@ -1,12 +1,11 @@
 ---
-title: "how text search works from first principles: tokens, inverted indexes, and BM25"
+title: "how text search works"
 date: 2026-12-26
 description: "from why PostgreSQL ILIKE breaks at O(N) to tokenization, inverted indexes, TF-IDF, BM25, and fuzzy search."
 tags: [search, algorithms, indexing, bm25]
 ---
 
-<img width="1280" height="720" alt="cover-image" src="https://github.com/user-attachments/assets/440b9c3a-bde1-4c88-b361-5be80a435838" />
-
+![cover image](https://github.com/user-attachments/assets/440b9c3a-bde1-4c88-b361-5be80a435838)
 
 # how does search work?
 
